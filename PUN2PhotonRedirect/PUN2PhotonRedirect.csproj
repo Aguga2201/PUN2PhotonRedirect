@@ -1,0 +1,52 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>netstandard2.1</TargetFramework>
+        <AssemblyName>PUN2PhotonRedirect</AssemblyName>
+        <Product>Photon Redirector for PUN2 SDK</Product>
+        <Version>1.0.0</Version>
+        <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+        <LangVersion>latest</LangVersion>
+        <RestoreAdditionalProjectSources>
+            https://api.nuget.org/v3/index.json;
+            https://nuget.bepinex.dev/v3/index.json;
+            https://nuget.samboy.dev/v3/index.json
+        </RestoreAdditionalProjectSources>
+        <RootNamespace>PUN2PhotonRedirect</RootNamespace>
+    </PropertyGroup>
+
+    <PropertyGroup>
+        <GameDir Condition="'$(GameDir)' == ''">$(HOME)/.steam/steam/steamapps/common/Content Warning/Content Warning_Data/Managed</GameDir>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="BepInEx.Analyzers" Version="1.*" PrivateAssets="all"/>
+        <PackageReference Include="BepInEx.Unity.Mono" Version="6.0.0-be.*" IncludeAssets="compile"/>
+        <PackageReference Include="BepInEx.PluginInfoProps" Version="2.*"/>
+        <PackageReference Include="Lib.Harmony" Version="3.0.0-rc.11" />
+        <PackageReference Include="UnityEngine.Modules" Version="6000.0.67" IncludeAssets="compile"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <Reference Include="PhotonRealtime">
+            <HintPath>$(GameDir)/PhotonRealtime.dll</HintPath>
+        </Reference>
+        <Reference Include="PhotonUnityNetworking">
+            <HintPath>$(GameDir)/PhotonUnityNetworking.dll</HintPath>
+        </Reference>
+
+        <Reference Include="PhotonVoice">
+            <HintPath>$(GameDir)/PhotonVoice.dll</HintPath>
+        </Reference>
+        <Reference Include="PhotonVoice.API">
+            <HintPath>$(GameDir)/PhotonVoice.API.dll</HintPath>
+        </Reference>
+        <Reference Include="PhotonVoice.PUN">
+            <HintPath>$(GameDir)/PhotonVoice.PUN.dll</HintPath>
+        </Reference>
+    </ItemGroup>
+    
+    <ItemGroup Condition="'$(TargetFramework.TrimEnd(`0123456789`))' == 'net'">
+        <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.2" PrivateAssets="all"/>
+    </ItemGroup>
+</Project>
